@@ -3,34 +3,22 @@ export function HeroSection() {
     <section
       id="top"
       aria-labelledby="hero-heading"
-      className="border-b border-slate-800 bg-gradient-to-b from-slate-950 via-slate-950 to-slate-900"
+      className="bg-[#093389] text-white mx-5 rounded-lg"
     >
-      <div className="mx-auto flex max-w-3xl flex-col gap-6 px-4 py-10 sm:px-6 sm:py-16">
-        <div>
-          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.24em] text-teal-400">
-            Contact MAI
-          </p>
+      <div className="mx-auto max-w-7xl px-4 py-16 lg:px-8 lg:py-20">
+        <div className="max-w-2xl mt-36">
           <h1
             id="hero-heading"
-            className="text-3xl font-semibold tracking-tight text-slate-50 sm:text-4xl"
+            className="text-4xl font-bold leading-tight mb-4 lg:text-5xl"
           >
-            Tell us about your hiring needs.
+            We Are Ready to Help You
           </h1>
-        </div>
-        <p className="max-w-prose text-sm leading-relaxed text-slate-300 sm:text-base">
-          Share a bit about your team, the role, and what success looks like. We&apos;ll
-          review your message and get back to you with a clear next step.
-        </p>
-        <div>
-          <a
-            href="#contact"
-            className="inline-flex items-center rounded-full bg-teal-400 px-4 py-2 text-sm font-semibold text-slate-950 shadow-sm transition hover:bg-teal-300 focus-visible:bg-teal-300"
-          >
-            Go to contact form
-          </a>
+          <p className="text-lg text-blue-100 leading-relaxed">
+            Aenean et augue leo. Sed pretium, odio a efficitur convallis, elit
+            massa ullamcorper mi, sed dictum magna tellus eget magna
+          </p>
         </div>
       </div>
     </section>
   );
 }
-

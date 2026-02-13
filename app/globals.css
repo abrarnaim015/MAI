@@ -3,10 +3,9 @@
 @tailwind utilities;
 
 body {
-  @apply bg-slate-950 text-slate-50;
+  @apply bg-white text-gray-900;
 }
 
 *:focus-visible {
-  @apply outline-none ring-2 ring-offset-2 ring-offset-slate-950 ring-teal-400;
+  @apply outline-none ring-2 ring-offset-2 ring-offset-white ring-blue-500;
 }
-

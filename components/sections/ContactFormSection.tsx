@@ -11,6 +11,7 @@ import {
   trackFormSubmitSuccess,
   trackFormSubmitError,
 } from "@/lib/analytics";
+import Image from "next/image";
 
 type ContactFormValues = {
   name: string;
@@ -41,7 +42,10 @@ function validate(values: ContactFormValues): ContactFormErrors {
     errors.phone = "Please enter your phone number.";
   } else if (!/^\d+$/.test(values.phone.trim())) {
     errors.phone = "Phone number can contain digits only.";
-  } else if (values.phone.trim().length < 8 || values.phone.trim().length > 15) {
+  } else if (
+    values.phone.trim().length < 8 ||
+    values.phone.trim().length > 15
+  ) {
     errors.phone = "Phone number must be between 8 and 15 digits.";
   }
 
@@ -183,140 +187,119 @@ export function ContactFormSection() {
   );
 
   return (
-    <section
-      id="contact"
-      aria-labelledby="contact-heading"
-      className="border-b border-slate-800 bg-slate-950"
+    <form
+      noValidate
+      onSubmit={handleSubmit}
+      className="space-y-5"
+      aria-describedby={
+        submitError ? "form-error" : submitSuccess ? "form-success" : undefined
+      }
     >
-      <div className="mx-auto flex max-w-3xl flex-col gap-6 px-4 py-10 sm:px-6 sm:py-16">
-        <div className="max-w-prose space-y-2">
-          <h2
-            id="contact-heading"
-            className="text-xl font-semibold tracking-tight text-slate-50 sm:text-2xl"
-          >
-            Share a few details and we&apos;ll follow up.
-          </h2>
-          <p className="text-sm text-slate-300 sm:text-base">
-            This form should take under a minute. We&apos;ll use your answers to
-            route you to the right person on our side.
-          </p>
-        </div>
+      <Input
+        name="name"
+        label="Name"
+        autoComplete="name"
+        placeholder="Enter Your Full Name"
+        value={values.name}
+        onChange={handleChange("name")}
+        onBlur={handleBlur("name")}
+        error={showError("name") ? errors.name : undefined}
+      />
 
-        <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-4 shadow-lg shadow-slate-950/40 sm:p-6">
-          <form
-            noValidate
-            onSubmit={handleSubmit}
-            className="space-y-4"
-            aria-describedby={
-              submitError
-                ? "form-error"
-                : submitSuccess
-                  ? "form-success"
-                  : undefined
-            }
-          >
-            <div className="grid gap-4 sm:grid-cols-2">
-              <Input
-                name="name"
-                label="Name"
-                autoComplete="name"
-                value={values.name}
-                onChange={handleChange("name")}
-                onBlur={handleBlur("name")}
-                error={showError("name") ? errors.name : undefined}
-              />
-              <Input
-                name="email"
-                type="email"
-                label="Work email"
-                autoComplete="email"
-                value={values.email}
-                onChange={handleChange("email")}
-                onBlur={handleBlur("email")}
-                error={showError("email") ? errors.email : undefined}
-              />
-            </div>
+      <Input
+        name="phone"
+        type="tel"
+        label="Phone Number"
+        autoComplete="tel"
+        inputMode="numeric"
+        placeholder="Enter Your Phone Number"
+        value={values.phone}
+        onChange={handleChange("phone")}
+        onBlur={handleBlur("phone")}
+        error={showError("phone") ? errors.phone : undefined}
+      />
 
-            <Input
-              name="phone"
-              type="tel"
-              label="Phone"
-              autoComplete="tel"
-              inputMode="numeric"
-              value={values.phone}
-              onChange={handleChange("phone")}
-              onBlur={handleBlur("phone")}
-              error={showError("phone") ? errors.phone : undefined}
-            />
+      <Input
+        name="email"
+        type="email"
+        label="Email"
+        autoComplete="email"
+        placeholder="Enter Your Email"
+        value={values.email}
+        onChange={handleChange("email")}
+        onBlur={handleBlur("email")}
+        error={showError("email") ? errors.email : undefined}
+      />
 
-            <Textarea
-              name="message"
-              label="How can we help?"
-              hint="For example: role, team size, timeline, and any context that matters."
-              value={values.message}
-              onChange={handleChange("message")}
-              onBlur={handleBlur("message")}
-              error={showError("message") ? errors.message : undefined}
-            />
+      <Textarea
+        name="message"
+        label="Message"
+        placeholder="Enter Your Message"
+        value={values.message}
+        onChange={handleChange("message")}
+        onBlur={handleBlur("message")}
+        error={showError("message") ? errors.message : undefined}
+      />
 
-            {/* Honeypot field: visually hidden from real users but present in the DOM.
-                Bots that fill every input are likely to populate this field, which
-                will trigger our Laravel anti-spam validation. */}
-            <div aria-hidden="true" className="hidden">
-              <label htmlFor="honeypot">Leave this field empty</label>
-              <input
-                id="honeypot"
-                name="honeypot"
-                type="text"
-                autoComplete="off"
-                tabIndex={-1}
-                value={values.honeypot}
-                onChange={(event) =>
-                  setValues((prev) => ({
-                    ...prev,
-                    honeypot: event.target.value,
-                  }))
-                }
-              />
-            </div>
-
-            <div className="space-y-2">
-              <Button
-                type="submit"
-                disabled={!isValid || submitting}
-                className="w-full sm:w-auto"
-              >
-                {submitting ? "Sending..." : "Send message"}
-              </Button>
-
-              <p className="text-xs text-slate-400">
-                We&apos;ll only use your details to respond to this inquiry.
-              </p>
-            </div>
-
-            {submitError && (
-              <div
-                id="form-error"
-                role="alert"
-                className="rounded-md border border-red-500/40 bg-red-500/10 px-3 py-2 text-xs text-red-200"
-              >
-                {submitError}
-              </div>
-            )}
-
-            {submitSuccess && !submitError && (
-              <div
-                id="form-success"
-                role="status"
-                className="rounded-md border border-teal-500/40 bg-teal-500/10 px-3 py-2 text-xs text-teal-200"
-              >
-                Thanks for reaching out. We&apos;ll review your message and get
-                back to you soon.
-              </div>
-            )}
-          </form>
-        </div>
+      {/* Honeypot field: visually hidden from real users but present in the DOM.
+              Bots that fill every input are likely to populate this field, which
+              will trigger our Laravel anti-spam validation. */}
+      <div aria-hidden="true" className="hidden">
+        <label htmlFor="honeypot">Leave this field empty</label>
+        <input
+          id="honeypot"
+          name="honeypot"
+          type="text"
+          autoComplete="off"
+          tabIndex={-1}
+          value={values.honeypot}
+          onChange={(event) =>
+            setValues((prev) => ({
+              ...prev,
+              honeypot: event.target.value,
+            }))
+          }
+        />
       </div>
-    </section>
+
+      <div className="mt-3 pt-3 border-t border-gray-100">
+        <button
+          type="submit"
+          disabled={!isValid || submitting}
+          className="inline-flex items-center gap-2 rounded-full hover:bg-slate-50 text-black border border- px-4 py-2 text-sm font-medium transition-colors shadow-sm"
+        >
+          {submitting ? "Sending..." : "Submit Message"}
+          <Image
+            src="/contactUsBtn.svg"
+            alt="contactUsBtn"
+            width={18}
+            height={18}
+            priority
+            className="w-auto"
+          />
+        </button>
+      </div>
+
+      {submitError && (
+        <div
+          id="form-error"
+          role="alert"
+          className="rounded-md border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800"
+        >
+          {submitError}
+        </div>
+      )}
+
+      {submitSuccess && !submitError && (
+        <div
+          id="form-success"
+          role="status"
+          className="rounded-md border border-green-300 bg-green-50 px-4 py-3 text-sm text-green-800"
+        >
+          Thanks for reaching out. We&apos;ll review your message and get back
+          to you soon.
+        </div>
+      )}
+    </form>
   );
 }

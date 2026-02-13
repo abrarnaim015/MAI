@@ -7,9 +7,20 @@ type InputProps = InputHTMLAttributes<HTMLInputElement> & {
   hint?: string;
 };
 
-export function Input({ id, label, error, hint, className, ...props }: InputProps) {
-  const inputId = id ?? props.name ?? `field-${label.replace(/\s+/g, "-").toLowerCase()}`;
-  const describedBy = [hint ? `${inputId}-hint` : null, error ? `${inputId}-error` : null]
+export function Input({
+  id,
+  label,
+  error,
+  hint,
+  className,
+  ...props
+}: InputProps) {
+  const inputId =
+    id ?? props.name ?? `field-${label.replace(/\s+/g, "-").toLowerCase()}`;
+  const describedBy = [
+    hint ? `${inputId}-hint` : null,
+    error ? `${inputId}-error` : null,
+  ]
     .filter(Boolean)
     .join(" ");
 
@@ -17,33 +28,32 @@ export function Input({ id, label, error, hint, className, ...props }: InputProp
     <div className="space-y-1.5">
       <label
         htmlFor={inputId}
-        className="block text-xs font-medium text-slate-200 sm:text-sm"
+        className="block text-sm font-medium text-gray-900"
       >
-        {label}
+        {label} (<span className="text-red-500">*</span>)
       </label>
       <input
         id={inputId}
         aria-invalid={Boolean(error) || undefined}
         aria-describedby={describedBy || undefined}
         className={cn(
-          "block w-full rounded-md border bg-slate-950 px-3 py-2 text-sm text-slate-50 shadow-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950",
-          "border-slate-700 placeholder:text-slate-500",
-          error && "border-red-500 focus-visible:ring-red-400",
-          className
+          "block w-full rounded-lg border bg-white px-4 py-3 text-sm text-gray-900 shadow-sm transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500",
+          "border-gray-300 placeholder:text-gray-400",
+          error && "border-red-500 focus:ring-red-500 focus:border-red-500",
+          className,
         )}
         {...props}
       />
       {hint && !error && (
-        <p id={`${inputId}-hint`} className="text-xs text-slate-400">
+        <p id={`${inputId}-hint`} className="text-xs text-gray-500">
           {hint}
         </p>
       )}
       {error && (
-        <p id={`${inputId}-error`} className="text-xs text-red-400">
+        <p id={`${inputId}-error`} className="text-xs text-red-600">
           {error}
         </p>
       )}
     </div>
   );
 }
-
